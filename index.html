@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: file:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'">
+<title>VEXORA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<img id="bg" alt="">
+<canvas id="snow"></canvas>
+<div id="titlebar"><span>VEXORA</span></div>
+
+<!-- ===== sign in / create account ===== -->
+<section id="auth" class="view">
+  <div class="glass auth-card">
+    <div class="brand">
+      <div class="logo big">V</div>
+      <div>
+        <div class="brand-name">VEXORA</div>
+        <div class="muted small">Fortnite 5.41 private server</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button id="tabLogin" class="tab on">Sign in</button>
+      <button id="tabRegister" class="tab">Create account</button>
+    </div>
+    <input id="userBox" placeholder="Username" autocomplete="username" hidden>
+    <input id="emailBox" placeholder="Email" autocomplete="email">
+    <input id="passBox" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="submitBtn" class="btn primary big-btn">Sign in</button>
+    <div id="authMsg" class="auth-msg"></div>
+  </div>
+</section>
+
+<!-- ===== main ===== -->
+<section id="main" class="view" hidden>
+  <nav class="glass rail">
+    <div class="logo">V</div>
+    <button class="nav" data-page="play"><span class="ico">▶</span>Play</button>
+    <button class="nav" data-page="library"><span class="ico">▤</span>Library</button>
+    <button class="nav" data-page="shop"><span class="ico">◆</span>Shop</button>
+    <button class="nav" data-page="stats"><span class="ico">▥</span>Stats</button>
+    <button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button>
+    <div class="rail-bottom">
+      <div id="healthDot" class="dot"></div>
+      <div id="railUser" class="muted tiny"></div>
+    </div>
+  </nav>
+
+  <div class="pages">
+    <!-- PLAY -->
+    <div id="page-play" class="page play">
+      <div class="hero">
+        <div class="season">Chapter 1, Season 5</div>
+        <div class="title">VEXORA</div>
+        <div id="heroArt" class="hero-art"></div>
+        <div class="tagline">The old island, back online.</div>
+        <div class="play-wrap">
+          <div class="play-glow"></div>
+          <button id="playBtn" class="btn primary play-btn">Play</button>
+        </div>
+      </div>
+      <div class="glass build-card">
+        <div class="muted small">Your build</div>
+        <div id="buildName" class="build-name"></div>
+        <div id="buildPath" class="muted tiny ellipsis"></div>
+        <div id="buildStats" class="build-stats"></div>
+        <button class="btn ghost" data-go="library">Open library</button>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div id="page-library" class="page" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Library</h1>
+          <div class="muted small">Every Fortnite build you've added. The default build starts when you press Play.</div>
+        </div>
+        <button id="addBuildBtn" class="btn primary pill">Add build</button>
+      </div>
+      <div id="libEmpty" class="muted">Nothing here yet. Press Add build and pick the folder that contains FortniteGame.</div>
+      <div id="libGrid" class="grid lib-grid"></div>
+    </div>
+
+    <!-- ITEM SHOP -->
+    <div id="page-shop" class="page" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Item shop</h1>
+          <div id="shopTimer" class="muted small"></div>
+        </div>
+        <div class="row">
+          <div id="shopBusy" class="spinner" hidden></div>
+          <div class="glass balance"><span class="coin"></span><b id="balanceText">0</b></div>
+          <button id="refreshShop" class="btn ghost pill">Refresh</button>
+        </div>
+      </div>
+      <div id="shopTools" class="shop-tools" hidden>
+        <div id="chipRow" class="row"></div>
+        <input id="shopSearch" placeholder="Search items" class="search">
+      </div>
+      <div id="shopGrid" class="grid shop-grid"></div>
+      <div id="shopEmpty" class="shop-empty" hidden>
+        <h2 id="shopEmptyTitle">Shop not connected</h2>
+        <div id="shopEmptyText" class="muted"></div>
+        <div class="row center">
+          <button id="shopRetry" class="btn ghost pill">Try again</button>
+          <button id="shopSample" class="btn ghost pill">Preview with sample items</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div id="page-stats" class="page" hidden>
+      <div id="statsArt" class="stats-art"><h1>Your stats</h1></div>
+      <div id="statGrid" class="grid stat-grid"></div>
+      <h3>Pending matches</h3>
+      <div id="matchList" class="col"></div>
+      <div id="statsNote" class="muted small"></div>
+      <button id="refreshStats" class="btn ghost">Refresh</button>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="page-settings" class="page settings" hidden>
+      <h1>Settings</h1>
+
+      <div class="glass card">
+        <b>Accent color</b>
+        <div id="swatchRow" class="row"></div>
+        <label class="check"><input type="checkbox" id="optClose"> Close the launcher when the game starts</label>
+      </div>
+
+      <div class="glass card">
+        <b>Community and account</b>
+        <div class="row">
+          <button id="discordBtn" class="btn ghost">Open Discord</button>
+          <button id="logoutBtn" class="btn ghost">Sign out</button>
+        </div>
+      </div>
+
+      <div class="glass card">
+        <h3>Appearance</h3>
+        <div class="row">
+          <button id="bgPick" class="btn ghost">Choose background image</button>
+          <button id="bgReset" class="btn ghost">Use default background</button>
+        </div>
+        <label class="check"><input type="checkbox" id="optSnow"> Snowflakes</label>
+        <label class="field">Background strength
+          <input type="range" id="optBgStrength" min="0" max="100">
+        </label>
+      </div>
+
+      <div class="glass card">
+        <h3>Window</h3>
+        <label class="field">Window size
+          <select id="optWindowSize"><option value="0">Default</option><option value="1">Small</option><option value="2">Large</option></select>
+        </label>
+        <label class="field">Start page
+          <select id="optStartPage"><option value="0">Play</option><option value="1">Library</option><option value="2">Shop</option><option value="3">Stats</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="optOnTop"> Keep on top</label>
+        <label class="check"><input type="checkbox" id="optSounds"> Interface sounds</label>
+        <label class="field">Message duration (seconds)
+          <select id="optToast"><option>2</option><option>3</option><option>5</option><option>8</option></select>
+        </label>
+      </div>
+
+      <div class="glass card">
+        <h3>Game</h3>
+        <label class="check"><input type="checkbox" id="optConfirm"> Ask before starting</label>
+        <label class="check"><input type="checkbox" id="optMinimize"> Minimize launcher on start</label>
+        <label class="check"><input type="checkbox" id="optPriority"> High process priority</label>
+        <label class="field">Launch arguments
+          <input id="optArgs" placeholder="-windowed">
+        </label>
+      </div>
+
+      <div class="glass card">
+        <h3>Account and data</h3>
+        <label class="check"><input type="checkbox" id="optRemember"> Remember my email</label>
+        <label class="field">Auto-refresh stats
+          <select id="optRefresh"><option value="0">Off</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select>
+        </label>
+        <div class="row">
+          <button id="resetCounter" class="btn ghost">Reset play counter</button>
+          <button id="openSettings" class="btn ghost">Open settings folder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="modal" class="modal" hidden>
+  <div class="glass modal-card">
+    <h3 id="modalTitle"></h3>
+    <div class="row center">
+      <button id="modalOk" class="btn primary pill">Start</button>
+      <button id="modalCancel" class="btn ghost pill">Cancel</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

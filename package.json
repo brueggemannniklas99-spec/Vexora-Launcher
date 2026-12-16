@@ -1,0 +1,56 @@
+{
+  "name": "vexora-launcher",
+  "productName": "VEXORA",
+  "version": "4.3.0",
+  "description": "VEXORA Launcher",
+  "main": "main.js",
+  "author": "VEXORA",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "gg.vexora.launcher",
+    "productName": "VEXORA",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "app.js",
+      "VEXORA.ico",
+      "season.*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "VEXORA.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "artifactName": "VexoraLauncher-Setup.exe",
+      "shortcutName": "VEXORA",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
